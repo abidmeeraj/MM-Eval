@@ -1,0 +1,52 @@
+{
+    "_comment": "Copy to configurations.json and edit paths for your environment. See docs/MMEval_Guide.md.",
+    "hpc": {
+      "cache_directory": "./.cache/huggingface",
+      "_comment_cache": "Cache directory for Hugging Face models (XDG_CACHE_HOME)",
+      "venv_directory": "./venv",
+      "_comment_venv": "Directory where the Python virtual environment will be created",
+      "_comment_offline": "Set TRANSFORMERS_OFFLINE=1 for offline operation"
+    },
+    "models": {
+      "g_eval": "mistralai/Mistral-7B-Instruct-v0.3",
+      "openfactscorer": "mistralai/Mistral-7B-Instruct-v0.1",
+      "factscore_retrieval": "sentence-transformers/gtr-t5-large",
+      "factscore_tokenizer": "roberta-large",
+      "clip_diversity": "ViT-B/32",
+      "relevance_model": "llava-hf/llava-v1.6-mistral-7b-hf"
+    },
+    "evaluation": {
+      "input_file": "examples/sample_input.csv",
+      "output_directory": "results",
+      "results_subdir": null,
+      "columns": {
+        "id": "id",
+        "source_text": "text",
+        "system_summary": "generated_summary",
+        "reference_summary": "reference_summary",
+        "selected_images": "selected_images"
+      },
+      "max_instances": null,
+      "skip_instances": 0,
+      "batch_size": 1,
+      "chunk_size": 10,
+      "max_length": 2048,
+      "mode": "batch",
+      "test_row_index": 0
+    },
+    "diversity": {
+      "div_type": "TCE",
+      "n_eigs": 20,
+      "batch_size": 16,
+      "images_lmdb_path": "data/images.lmdb"
+    },
+    "relevance": {
+      "prompts_file": "prompts.json",
+      "multi_image_mode": "together",
+      "include_reasoning": true,
+      "max_new_tokens": 512,
+      "use_flash_attention": true,
+      "use_4bit": false,
+      "images_lmdb_path": "data/images.lmdb"
+    }
+}

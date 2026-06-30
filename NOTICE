@@ -1,0 +1,17 @@
+MM-Eval
+Copyright 2026 Abid Ali, Diego Molla, Usman Naseem
+
+Academic use notice
+-------------------
+If you use MM-Eval in academic or research work, please cite:
+
+  Ali, Abid, Diego Molla, and Usman Naseem. 2026.
+  Measuring What Matters Beyond Text: Evaluating Multimodal Summaries by
+  Quality, Alignment, and Diversity.
+  In Findings of the Association for Computational Linguistics: ACL 2026,
+  pages 28983--28996.
+
+See CITATION.bib or CITATION.cff for BibTeX and CFF formats.
+
+This notice is in addition to, and does not modify, the Apache License 2.0
+terms in LICENSE.

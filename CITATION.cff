@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "MM-Eval: Measuring Multimodal Summary Quality, Alignment, and Diversity"
+message: "If you use MM-Eval, please cite our ACL 2026 paper."
+authors:
+  - family-names: Ali
+    given-names: Abid
+  - family-names: Molla
+    given-names: Diego
+  - family-names: Naseem
+    given-names: Usman
+preferred-citation:
+  type: conference-paper
+  title: "Measuring What Matters Beyond Text: Evaluating Multimodal Summaries by Quality, Alignment, and Diversity"
+  authors:
+    - family-names: Ali
+      given-names: Abid
+    - family-names: Molla
+      given-names: Diego
+    - family-names: Naseem
+      given-names: Usman
+  collection-title: "Findings of the Association for Computational Linguistics: ACL 2026"
+  start: 28983
+  end: 28996
+  year: 2026

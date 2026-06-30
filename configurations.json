@@ -1,0 +1,102 @@
+{
+    "hpc": {
+      "cache_directory": "./.cache/huggingface",
+      "_comment_cache": "Cache directory for Hugging Face models (XDG_CACHE_HOME)",
+      "venv_directory": "./venv",
+      "_comment_venv": "Directory where the Python virtual environment will be created",
+      "_comment_offline": "Set TRANSFORMERS_OFFLINE=1 for offline operation"
+    },
+    "models": {
+      "g_eval": "mistralai/Mistral-7B-Instruct-v0.3",
+      "_comment_g_eval": "Model for G-Eval metric evaluation (summarization quality)",
+      "openfactscorer": "mistralai/Mistral-7B-Instruct-v0.1",
+      "_comment_openfactscorer": "Model for OpenFactScorer (atomic fact generation and verification)",
+      "factscore_retrieval": "sentence-transformers/gtr-t5-large",
+      "_comment_factscore_retrieval": "GTR-T5 model used by OpenFactScore for passage retrieval when is_npm=True (required)",
+      "factscore_tokenizer": "roberta-large",
+      "_comment_factscore_tokenizer": "RoBERTa model used by FactScore for tokenization (required)",
+      "clip_diversity": "ViT-B/32",
+      "_comment_clip_diversity": "CLIP model for image diversity (TCE). Options: ViT-B/32, ViT-B/16, ViT-L/14, ViT-L/14@336px",
+      "relevance_model": "llava-hf/llava-v1.6-mistral-7b-hf",
+      "_comment_relevance": "LLaVA model for MLLM-as-Judge image-text relevance evaluation (Component 2)",
+      "_comment_download": "Run 'bash scripts/download_model.sh' to download all models to cache",
+      "_comment_download_specific": "Run 'bash scripts/download_model.sh --config-key g_eval' to download specific model",
+      "_alternatives": {
+        "g_eval_options": [
+          "mistralai/Mistral-7B-Instruct-v0.3",
+          "meta-llama/Llama-2-7b-chat-hf",
+          "meta-llama/Llama-2-13b-chat-hf",
+          "microsoft/Phi-3-mini-4k-instruct",
+          "NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO"
+        ],
+        "openfactscorer_options": [
+          "mistralai/Mistral-7B-Instruct-v0.1",
+          "mistralai/Mistral-7B-Instruct-v0.3",
+          "meta-llama/Llama-2-7b-chat-hf",
+          "meta-llama/Llama-2-13b-chat-hf"
+        ],
+        "_note_phi3_warning": "Phi-3 causes tokenizer warnings - use Mistral/Llama instead",
+        "other_supported_models": [
+          "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+          "google/siglip-so400m-patch14-384",
+          "mistralai/Mistral-7B-Instruct-v0.1"
+        ]
+      }
+    },
+    "evaluation": {
+      "input_file": "examples/sample_input.csv",
+      "_comment_input": "Path to input CSV file",
+      "output_directory": "results",
+      "_comment_output": "Base directory for results; outputs are written to output_directory/<subdir>/",
+      "results_subdir": null,
+      "_comment_results_subdir": "Subfolder name under output_directory (e.g. 'my_dataset'). If null, derived from input_file basename without extension (e.g. data/foo.csv -> foo)",
+      "columns": {
+        "id": "id",
+        "source_text": "text",
+        "system_summary": "generated_summary",
+        "reference_summary": "reference_summary",
+        "selected_images": "selected_images",
+        "_comment": "Map your CSV column names here. 'id' and 'source_text' and 'system_summary' are required for OpenFactScore. 'selected_images' is for diversity evaluation."
+      },
+      "max_instances": null,
+      "_comment_max_instances": "Maximum number of instances to evaluate (null = all instances)",
+      "skip_instances": 0,
+      "_comment_skip_instances": "Number of instances to skip from the beginning",
+      "batch_size": 1,
+      "_comment_batch_size": "Batch size for evaluation (1 = process one at a time)",
+      "chunk_size": 10,
+      "_comment_chunk_size": "Documents per chunk for OpenFactScore (10-20 recommended for progress feedback, reduce if OOM)",
+      "max_length": 2048,
+      "_comment_max_length": "Maximum output length for model generation (2048 recommended for G-Eval)",
+      "mode": "batch",
+      "_comment_mode": "Evaluation mode: 'single' (test one example) or 'batch' (evaluate dataset)",
+      "test_row_index": 0,
+      "_comment_test_row_index": "Row index to test when mode='single'"
+    },
+    "diversity": {
+      "div_type": "TCE",
+      "_comment_div_type": "Diversity metric type: 'TCE' (Truncated CLIP Entropy) or 'TIE' (Truncated Inception Entropy)",
+      "n_eigs": 20,
+      "_comment_n_eigs": "Number of eigenvalues for truncation (default: 20)",
+      "batch_size": 16,
+      "_comment_batch_size": "Batch size for image processing (default: 16)",
+      "images_lmdb_path": "data/images.lmdb",
+      "_comment_images_lmdb": "Path to LMDB database containing images (create with src/create_mm_eval_lmdb.py)"
+    },
+    "relevance": {
+      "prompts_file": "prompts.json",
+      "_comment_prompts": "Path to JSON file containing prompt templates (modify prompts there for easy experimentation)",
+      "multi_image_mode": "together",
+      "_comment_mode": "How to evaluate multiple images: 'together' (all at once) or 'individual' (average scores)",
+      "include_reasoning": true,
+      "_comment_reasoning": "Whether to include model's reasoning in output",
+      "max_new_tokens": 512,
+      "_comment_tokens": "Maximum tokens for model generation",
+      "use_flash_attention": true,
+      "_comment_flash": "Use Flash Attention 2 for faster inference (requires flash-attn package)",
+      "use_4bit": false,
+      "_comment_4bit": "Use 4-bit quantization to reduce memory (requires bitsandbytes package)",
+      "images_lmdb_path": "data/images.lmdb",
+      "_comment_lmdb": "Path to LMDB database containing images (same as diversity evaluation)"
+    }
+}
